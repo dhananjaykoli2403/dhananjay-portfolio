@@ -1,0 +1,108 @@
+export const PROFILE = {
+  name: 'Dhananjay Uttam Koli',
+  shortName: 'Dhananjay Koli',
+  initials: 'DK',
+  role: 'Computer Science and Business Systems Engineering Student | Aspiring Developer',
+  headline: 'Exploring Technology. Building Ideas. Creating Impact.',
+  tagline:
+    "I'm a Computer Science and Business Systems engineering student passionate about software development, technology, and solving real-world problems through innovative ideas.",
+  education: {
+    year: 'SY B.Tech (Second Year)',
+    program: 'Computer Science and Business Systems (CSBS)',
+  },
+  contact: {
+    email: 'dhananjaykoli05@gmail.com',
+    phone: '8390522403',
+    linkedin: 'https://www.linkedin.com/in/mr-dhananjay-koli-23809a34b',
+    github: 'https://github.com/dhananjaykoli2403',
+  },
+};
+
+export const NAV_LINKS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'learning', label: 'Learning' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'achievements', label: 'Wins' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export const SKILL_GROUPS = [
+  {
+    title: 'Programming & Web Fundamentals',
+    skills: [
+      { name: 'C Programming', status: 'Beginner', icon: 'Code2' },
+      { name: 'Java', status: 'Beginner', icon: 'Coffee' },
+      { name: 'HTML', status: 'Beginner', icon: 'CodeXml' },
+      { name: 'CSS', status: 'Beginner', icon: 'PanelsTopLeft' },
+      { name: 'JavaScript', status: 'Beginner', icon: 'Braces' },
+    ],
+  },
+  {
+    title: 'Development & Computer Science',
+    skills: [
+      { name: 'React.js', status: 'Currently Exploring', icon: 'Atom' },
+      { name: 'Data Structures & Algorithms', status: 'Fundamentals', icon: 'Network' },
+      { name: 'Git & GitHub', status: 'Development Workflow', icon: 'GitBranch' },
+    ],
+  },
+];
+
+export const LEARNING_TOPICS = [
+  {
+    title: 'System Design',
+    description:
+      'Understanding software architecture, scalability, system components, and how large applications work.',
+    icon: 'Boxes',
+  },
+  {
+    title: 'Data Structures & Algorithms',
+    description:
+      'Strengthening problem-solving and programming fundamentals.',
+    icon: 'Workflow',
+  },
+  {
+    title: 'Full Stack Development',
+    description:
+      'Exploring modern frontend and backend development.',
+    icon: 'Layers3',
+  },
+  {
+    title: 'Software Development',
+    description:
+      'Improving coding practices and building practical projects.',
+    icon: 'Blocks',
+  },
+];
+
+export const EXPERIENCES = [
+  {
+    organization: 'E-Cell KITCOEK (Entrepreneurship Cell)',
+    position: 'NEC Associate',
+    description:
+      'Actively involved in E-Cell activities, entrepreneurship initiatives, and student engagement. Exploring innovation, startup culture, teamwork, and entrepreneurial thinking.',
+    icon: 'Lightbulb',
+  },
+  {
+    organization: 'ByteARQ',
+    position: 'Technical Head',
+    description:
+      'Working as Technical Head at ByteARQ, contributing to technical activities, student initiatives, coding events, and technology-focused club activities.',
+    icon: 'Cpu',
+  },
+];
+
+export const ACHIEVEMENT = {
+  event: 'Hello World Hackathon',
+  result: 'RUNNER-UP',
+  description:
+    'Secured Runner-up position at the Hello World Hackathon, gaining practical experience in teamwork, problem-solving, innovation, and building solutions under time constraints.',
+};
+
+export const SOCIAL_LINKS = [
+  { label: 'GitHub', href: PROFILE.contact.github, icon: 'GitFork' },
+  { label: 'LinkedIn', href: PROFILE.contact.linkedin, icon: 'BriefcaseBusiness' },
+  { label: 'Email', href: `mailto:${PROFILE.contact.email}`, icon: 'Mail' },
+];
