@@ -1,16 +1,87 @@
-# React + Vite
+# 👋 Hi, I'm Dhananjay Uttam Koli
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Computer Science & Business Systems Student | Aspiring Developer
 
-Currently, two official plugins are available:
+I'm a Second-Year B.Tech student specializing in **Computer Science and Business Systems (CSBS)**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+I'm passionate about technology, software development, problem-solving, and building digital solutions that solve real-world problems.
 
-## React Compiler
+Currently, I'm exploring **Full Stack Development, Data Structures & Algorithms, and System Design** while continuously improving my technical and problem-solving skills.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🚀 About Me
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- 🎓 Pursuing SY B.Tech in Computer Science and Business Systems.
+- 💻 Interested in Software Development and Full Stack Development.
+- 📚 Currently learning System Design and Data Structures & Algorithms.
+- 🏆 Runner-up at the Hello World Hackathon.
+- 👨‍💻 Technical Head at ByteARQ.
+- 🚀 NEC Associate at E-Cell KITCOEK.
+- 🌱 Always learning, building, and exploring new technologies.
+
+---
+
+## 🛠️ Technical Skills
+
+| Category | Technologies |
+|---|---|
+| Programming | C, Java, JavaScript |
+| Web Development | HTML, CSS, React.js |
+| Computer Science | Data Structures & Algorithms |
+| Tools | Git, GitHub, VS Code |
+| Currently Learning | System Design, Full Stack Development |
+
+*Skill levels are continuously evolving as I learn and build projects.*
+
+---
+
+## 💼 Leadership & Experience
+
+### ByteARQ – Technical Head
+Contributing to technical activities, coding events, student initiatives, and technology-focused activities.
+
+### E-Cell KITCOEK – NEC Associate
+Participating in entrepreneurship initiatives, innovation activities, teamwork, and startup-focused learning.
+
+---
+
+## 🏆 Achievements
+
+### 🥈 Hello World Hackathon – Runner-up
+
+Secured the Runner-up position at the Hello World Hackathon.
+
+Gained practical experience in teamwork, problem-solving, innovation, and building solutions under time constraints.
+
+---
+
+## 📂 Featured Projects
+
+Explore my GitHub repositories to discover my development work and projects.
+
+- **CampusStay** – Student accommodation discovery platform.
+- **MahaSafar** – Smart tourism and travel guide project.
+- **RoomRadar** – Campus classroom and lab availability tracking project.
+
+---
+
+## 🌐 Connect With Me
+
+- 📧 Email: dhananjaykoli05@gmail.com
+- 💼 LinkedIn: [Dhananjay Koli](https://www.linkedin.com/in/mr-dhananjay-koli-23809a34b/)
+- 🐙 GitHub: [dhananjaykoli2403](https://github.com/dhananjaykoli2403)
+
+---
+
+## 📊 My Developer Journey
+
+I believe in learning by building.
+
+Every project, hackathon, and technical challenge helps me improve as a developer.
+
+**Building. Learning. Improving. Repeating.**
+
+---
+
+⭐ Thanks for visiting my portfolio repository!
