@@ -2,12 +2,12 @@ export const PROFILE = {
   name: 'Dhananjay Uttam Koli',
   shortName: 'Dhananjay Koli',
   initials: 'DK',
-  role: 'Computer Science and Business Systems Engineering Student | Aspiring Developer',
-  headline: 'Exploring Technology. Building Ideas. Creating Impact.',
+  role: 'Computer Science & Business Systems Student | Aspiring Developer',
+  headline: 'Aspiring Developer',
   tagline:
-    "I'm a Computer Science and Business Systems engineering student passionate about software development, technology, and solving real-world problems through innovative ideas.",
+    "I'm a second-year engineering student passionate about technology, software development, problem-solving, and building practical digital solutions.",
   education: {
-    year: 'SY B.Tech (Second Year)',
+    year: 'SY B.Tech',
     program: 'Computer Science and Business Systems (CSBS)',
   },
   contact: {
@@ -24,7 +24,7 @@ export const NAV_LINKS = [
   { id: 'skills', label: 'Skills' },
   { id: 'learning', label: 'Learning' },
   { id: 'experience', label: 'Experience' },
-  { id: 'achievements', label: 'Wins' },
+  { id: 'achievements', label: 'Achievements' },
   { id: 'projects', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -100,6 +100,21 @@ export const ACHIEVEMENT = {
   description:
     'Secured Runner-up position at the Hello World Hackathon, gaining practical experience in teamwork, problem-solving, innovation, and building solutions under time constraints.',
 };
+
+export const PROJECTS = [
+  {
+    name: 'CampusStay',
+    description: 'Student accommodation discovery platform.',
+  },
+  {
+    name: 'MahaSafar',
+    description: 'Smart tourism and travel guide project.',
+  },
+  {
+    name: 'RoomRadar',
+    description: 'Campus classroom and lab availability tracking project.',
+  },
+];
 
 export const SOCIAL_LINKS = [
   { label: 'GitHub', href: PROFILE.contact.github, icon: 'GitFork' },

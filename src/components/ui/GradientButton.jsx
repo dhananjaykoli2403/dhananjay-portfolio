@@ -1,8 +1,5 @@
-import { motion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 
-/**
- * Reusable blue primary and maroon-accent secondary CTA button.
- */
 export function GradientButton({
   children,
   variant = 'primary',
@@ -11,26 +8,58 @@ export function GradientButton({
   onClick,
   ...props
 }) {
+  const reduceMotion = useReducedMotion();
+
+  const moveButton = (event) => {
+    if (reduceMotion || event.pointerType !== 'mouse') return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    event.currentTarget.style.setProperty('--mag-x', `${(x * 5).toFixed(2)}px`);
+    event.currentTarget.style.setProperty('--mag-y', `${(y * 5).toFixed(2)}px`);
+  };
+
+  const resetButton = (event) => {
+    event.currentTarget.style.setProperty('--mag-x', '0px');
+    event.currentTarget.style.setProperty('--mag-y', '0px');
+  };
+
   const baseClasses =
-    'inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#100D12] cursor-pointer';
+    'cta-button group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#101116]';
 
   const variantClasses =
     variant === 'primary'
-      ? 'bg-[linear-gradient(135deg,#3B82F6,#2563EB)] text-white shadow-[0_12px_28px_-16px_rgba(59,130,246,0.72)] hover:shadow-[0_14px_30px_-14px_rgba(59,130,246,0.78)]'
-      : 'border border-[#800020]/45 bg-[#17121B]/90 text-white/90 hover:border-[#60A5FA]/45 hover:bg-[#1B1720] hover:text-white';
+      ? 'cta-button-primary shadow-[0_8px_24px_-16px_rgba(59,130,246,0.8)]'
+      : 'cta-button-secondary';
 
-  const Component = href ? motion.a : motion.button;
+  const classNameCombined = `${baseClasses} ${variantClasses} ${className}`;
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        onClick={onClick}
+        onPointerMove={moveButton}
+        onPointerLeave={resetButton}
+        className={classNameCombined}
+        {...props}
+      >
+        {children}
+      </a>
+    );
+  }
 
   return (
-    <Component
-      href={href}
+    <button
+      type="button"
       onClick={onClick}
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      className={`${baseClasses} ${variantClasses} ${className}`}
+      onPointerMove={moveButton}
+      onPointerLeave={resetButton}
+      className={classNameCombined}
       {...props}
     >
       {children}
-    </Component>
+    </button>
   );
 }

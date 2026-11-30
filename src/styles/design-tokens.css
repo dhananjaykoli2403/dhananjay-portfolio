@@ -1,54 +1,30 @@
-/* ========================================================================
-   Design System Tokens - Dhananjay Uttam Koli Portfolio
-   ======================================================================== */
-
 @theme {
-  --color-bg-primary: #100D12;
-  --color-bg-deep: #08090D;
-  --color-bg-elevated: #17121B;
-  --color-bg-card: #1B1720;
-  --color-bg-surface: rgba(255, 255, 255, 0.035);
-  --color-bg-surface-hover: rgba(255, 255, 255, 0.065);
-
+  --color-bg-primary: #101116;
+  --color-bg-secondary: #171820;
+  --color-bg-card: #1D1E27;
   --color-maroon-primary: #800020;
   --color-maroon-deep: #4A001F;
   --color-blue-primary: #3B82F6;
   --color-blue-light: #60A5FA;
-
   --color-text-primary: #FFFFFF;
   --color-text-secondary: #C4C4D0;
-  --color-text-muted: #9995A2;
-
-  --color-border-subtle: rgba(196, 196, 208, 0.1);
-  --color-border-accent: rgba(59, 130, 246, 0.38);
 
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-
-  --shadow-glow-blue: 0 10px 30px -18px rgba(59, 130, 246, 0.55);
-  --shadow-glow-maroon: 0 10px 30px -18px rgba(128, 0, 32, 0.5);
-  --shadow-glow-brand: 0 12px 34px -20px rgba(59, 130, 246, 0.45), 0 12px 30px -22px rgba(128, 0, 32, 0.4);
-  --shadow-glass: 0 16px 40px -24px rgba(0, 0, 0, 0.68);
 }
 
 :root {
   color-scheme: dark;
-
-  --bg-primary: #100D12;
-  --bg-deep: #08090D;
-  --bg-elevated: #17121B;
-  --bg-card: #1B1720;
-  --blue-primary: #3B82F6;
-  --blue-light: #60A5FA;
+  --bg-primary: #101116;
+  --bg-secondary: #171820;
+  --bg-card: #1D1E27;
   --maroon-primary: #800020;
   --maroon-deep: #4A001F;
+  --blue-primary: #3B82F6;
+  --blue-light: #60A5FA;
   --text-primary: #FFFFFF;
   --text-secondary: #C4C4D0;
-  --text-muted: #9995A2;
-
-  --gradient-brand: linear-gradient(135deg, #800020, #3B82F6);
-  --gradient-brand-soft: linear-gradient(135deg, rgba(128, 0, 32, 0.2), rgba(59, 130, 246, 0.12));
-  --gradient-depth: linear-gradient(135deg, #08090D, #4A001F, #1D263D);
-  --gradient-border: linear-gradient(135deg, rgba(128, 0, 32, 0.55), rgba(59, 130, 246, 0.45));
+  --text-muted: #9A9CA9;
+  --border-subtle: rgba(196, 196, 208, 0.12);
+  --gradient-brand: linear-gradient(120deg, #800020 0%, #3B82F6 100%);
 }
