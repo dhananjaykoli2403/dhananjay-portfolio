@@ -54,7 +54,7 @@ export function HeroShell() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </GradientButton>
             <GradientButton
-              href="/dhananjay-uttam-koli-resume.html"
+              href={`${import.meta.env.BASE_URL}dhananjay-uttam-koli-resume.html`}
               download="Dhananjay-Uttam-Koli-Resume.html"
               variant="secondary"
             >
