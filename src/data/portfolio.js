@@ -104,8 +104,28 @@ export const ACHIEVEMENT = {
 
 export const PROJECTS = [
   {
-    name: 'CampusStay',
-    description: 'Student accommodation discovery platform.',
+    name: 'Habit Tracker',
+    description:
+      'A full-stack habit tracking application that helps users build consistent daily routines, track their progress, and manage personal habits.',
+    technologies: [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'Node.js',
+      'Express.js',
+      'PostgreSQL',
+      'Supabase',
+    ],
+    features: [
+      'User Authentication',
+      'Google Sign-In (if configured)',
+      'Personal Profile Management',
+      'Create and Manage Habits',
+      'Daily Habit Tracking',
+      'Progress Monitoring',
+      'Database Integration',
+    ],
+    github: 'https://github.com/dhananjaykoli2403/Habit-tracker',
   },
   {
     name: 'MahaSafar',

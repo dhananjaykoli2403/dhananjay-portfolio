@@ -304,6 +304,19 @@ export function ProjectsSection() {
                     ))}
                   </ul>
                 )}
+                {project.features?.length > 0 && (
+                  <div className="mt-5 border-t border-white/[0.08] pt-4">
+                    <p className="text-[0.68rem] font-semibold tracking-[0.14em] text-[#9A9CA9] uppercase">Features</p>
+                    <ul className="mt-3 grid gap-x-4 gap-y-2 sm:grid-cols-2">
+                      {project.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2 text-xs leading-5 text-[#C4C4D0]">
+                          <span className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#60A5FA]" aria-hidden="true" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {(project.github || project.liveDemo) && (
                   <div className="mt-5 flex gap-4 border-t border-white/[0.08] pt-4 text-sm font-medium">
                     {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="brand-underline text-[#C4C4D0] hover:text-white">GitHub <ArrowUpRight className="inline h-3.5 w-3.5" aria-hidden="true" /></a>}
