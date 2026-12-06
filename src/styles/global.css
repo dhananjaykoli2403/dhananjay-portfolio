@@ -158,6 +158,7 @@
   }
 
   .profile-stage {
+    isolation: isolate;
     background:
       radial-gradient(ellipse at 18% 15%, rgba(59, 130, 246, 0.14), transparent 42%),
       radial-gradient(ellipse at 85% 82%, rgba(128, 0, 32, 0.18), transparent 44%),
@@ -181,12 +182,257 @@
   }
 
   .profile-float {
+    transform: perspective(1100px) rotateX(var(--portrait-rotate-x, 0deg)) rotateY(var(--portrait-rotate-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1), border-color 220ms ease;
+  }
+
+  .profile-float img {
     animation: profileFloat 7s ease-in-out infinite;
   }
 
   .nav-panel {
     border: 1px solid var(--border-subtle);
-    background: rgba(23, 24, 32, 0.97);
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    background: rgba(23, 24, 32, 0.94);
+    backdrop-filter: blur(18px);
+  }
+
+  .hero-section {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 82% 26%, rgba(59, 130, 246, 0.065), transparent 38%),
+      radial-gradient(ellipse at 8% 93%, rgba(128, 0, 32, 0.075), transparent 42%);
+  }
+
+  .hero-eyebrow-line {
+    width: 2.25rem;
+    height: 1px;
+    background: linear-gradient(90deg, #800020, #60a5fa);
+  }
+
+  .hero-name-accent {
+    background: linear-gradient(112deg, #e8edff 2%, #a9c5ff 52%, #7e9ff0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-social-row {
+    width: fit-content;
+    border-top: 1px solid rgba(196, 196, 208, 0.1);
+    padding-top: 1rem;
+  }
+
+  .hero-social-link {
+    border: 1px solid transparent;
+  }
+
+  .portrait-card {
+    background: rgba(29, 30, 39, 0.9);
+    box-shadow: 0 32px 90px -54px rgba(0, 0, 0, 0.95), 0 20px 70px -56px rgba(59, 130, 246, 0.5);
+  }
+
+  .portrait-glow {
+    position: absolute;
+    z-index: 0;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    filter: blur(38px);
+    pointer-events: none;
+  }
+
+  .portrait-glow-blue {
+    top: -18%;
+    left: -16%;
+    background: rgba(59, 130, 246, 0.2);
+  }
+
+  .portrait-glow-maroon {
+    right: -19%;
+    bottom: -20%;
+    background: rgba(128, 0, 32, 0.24);
+  }
+
+  .portrait-corner {
+    position: absolute;
+    z-index: 12;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-color: rgba(196, 213, 255, 0.74);
+    pointer-events: none;
+  }
+
+  .portrait-corner-top {
+    top: 1.2rem;
+    left: 1.2rem;
+    border-top: 1px solid;
+    border-left: 1px solid;
+    border-top-left-radius: 0.4rem;
+  }
+
+  .portrait-corner-bottom {
+    right: 1.2rem;
+    bottom: 1.2rem;
+    border-right: 1px solid;
+    border-bottom: 1px solid;
+    border-bottom-right-radius: 0.4rem;
+  }
+
+  .profile-monogram {
+    background:
+      radial-gradient(ellipse at 25% 25%, rgba(59, 130, 246, 0.2), transparent 45%),
+      radial-gradient(ellipse at 80% 82%, rgba(128, 0, 32, 0.2), transparent 43%);
+    animation: profileFloat 7s ease-in-out infinite;
+  }
+
+  .profile-monogram::before {
+    position: absolute;
+    inset: 14%;
+    border: 1px solid rgba(196, 213, 255, 0.14);
+    border-radius: 48% 52% 44% 56%;
+    content: '';
+    transform: rotate(-14deg);
+  }
+
+  .portrait-monogram-caption {
+    font-family: var(--font-sans);
+  }
+
+  .portrait-index {
+    font-family: var(--font-sans);
+  }
+
+  .section-surface {
+    position: relative;
+    background:
+      radial-gradient(ellipse at 82% 18%, rgba(59, 130, 246, 0.035), transparent 35%),
+      linear-gradient(180deg, rgba(23, 24, 32, 0.92), rgba(23, 24, 32, 0.97));
+  }
+
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .section-eyebrow::before {
+    width: 1.35rem;
+    height: 1px;
+    flex: 0 0 auto;
+    background: linear-gradient(90deg, #800020, #60a5fa);
+    content: '';
+  }
+
+  .about-story {
+    background:
+      radial-gradient(ellipse at 95% 8%, rgba(59, 130, 246, 0.07), transparent 42%),
+      linear-gradient(145deg, #20212b, #1a1b24 68%);
+  }
+
+  .about-mark {
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    background: linear-gradient(145deg, rgba(59, 130, 246, 0.18), rgba(128, 0, 32, 0.16));
+  }
+
+  .skill-card {
+    background: linear-gradient(145deg, #1e2029, #1b1c25);
+  }
+
+  .experience-list::before {
+    position: absolute;
+    top: 1.7rem;
+    bottom: 1.7rem;
+    left: 1.05rem;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(96, 165, 250, 0.68), rgba(128, 0, 32, 0.48));
+    content: '';
+  }
+
+  .achievement-frame {
+    background: linear-gradient(115deg, rgba(128, 0, 32, 0.9), rgba(96, 165, 250, 0.84) 52%, rgba(128, 0, 32, 0.68));
+    box-shadow: 0 22px 70px -52px rgba(59, 130, 246, 0.6);
+    transition: box-shadow 240ms ease, transform 240ms ease;
+  }
+
+  .achievement-card {
+    background:
+      radial-gradient(ellipse at 5% 40%, rgba(128, 0, 32, 0.15), transparent 40%),
+      #1d1e27;
+  }
+
+  .achievement-trophy {
+    border: 1px solid rgba(210, 138, 162, 0.2);
+    background: linear-gradient(145deg, rgba(128, 0, 32, 0.34), rgba(74, 0, 31, 0.4));
+  }
+
+  .runner-up-badge {
+    border: 1px solid rgba(96, 165, 250, 0.22);
+    background: linear-gradient(110deg, rgba(59, 130, 246, 0.17), rgba(128, 0, 32, 0.13));
+  }
+
+  .project-card {
+    background: linear-gradient(155deg, #1e1f28, #191a22);
+  }
+
+  .project-art {
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    isolation: isolate;
+    background-color: #202330;
+    transition: filter 320ms ease;
+  }
+
+  .project-art::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 20%, rgba(8, 9, 13, 0.44));
+    content: '';
+  }
+
+  .project-art-1 {
+    background-image: radial-gradient(ellipse at 18% 13%, rgba(96, 165, 250, 0.42), transparent 55%), linear-gradient(135deg, #202e47, #20212c 70%);
+  }
+
+  .project-art-2 {
+    background-image: radial-gradient(ellipse at 80% 12%, rgba(128, 0, 32, 0.52), transparent 52%), linear-gradient(140deg, #30222c, #20212c 73%);
+  }
+
+  .project-art-3 {
+    background-image: radial-gradient(ellipse at 20% 90%, rgba(59, 130, 246, 0.35), transparent 52%), linear-gradient(145deg, #20283c, #1c1e29 75%);
+  }
+
+  .project-art-number {
+    color: rgba(229, 235, 250, 0.48);
+  }
+
+  .project-art-rule {
+    background: linear-gradient(90deg, #8bacca, transparent);
+  }
+
+  .project-art-title {
+    text-shadow: 0 4px 28px rgba(8, 9, 13, 0.35);
+  }
+
+  .project-art-disc {
+    z-index: -1;
+    border-color: rgba(220, 230, 255, 0.13);
+  }
+
+  .project-art-disc-inner {
+    border-color: rgba(220, 230, 255, 0.075);
+  }
+
+  .contact-card {
+    border: 1px solid rgba(196, 196, 208, 0.11);
+    background: linear-gradient(145deg, rgba(29, 30, 39, 0.94), rgba(25, 26, 34, 0.94));
+  }
+
+  .github-project-link {
+    background: rgba(29, 30, 39, 0.72);
   }
 }
 
@@ -205,6 +451,20 @@
 
   .portfolio-card-tilt:hover::before {
     opacity: 1;
+  }
+
+  .skill-card:hover .skill-icon {
+    background-color: rgba(59, 130, 246, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .project-card:hover .project-art {
+    filter: saturate(1.12) brightness(1.06);
+  }
+
+  .achievement-frame:hover {
+    box-shadow: 0 30px 78px -48px rgba(96, 165, 250, 0.68);
+    transform: translateY(-2px);
   }
 
   .cta-button:hover {
@@ -251,10 +511,35 @@
   }
 
   .profile-float {
+    transform: none !important;
+  }
+
+  .profile-float img,
+  .profile-monogram {
     animation: none !important;
   }
 
   .portfolio-card-tilt {
     transform: none !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-social-row {
+    width: 100%;
+  }
+
+  .portrait-corner-top {
+    top: 0.9rem;
+    left: 0.9rem;
+  }
+
+  .portrait-corner-bottom {
+    right: 0.9rem;
+    bottom: 0.9rem;
+  }
+
+  .experience-list::before {
+    left: 1.05rem;
   }
 }

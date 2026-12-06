@@ -23,7 +23,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,backdrop-filter,border-color,box-shadow] duration-300 ${
+      className={`sticky inset-x-0 top-0 z-50 border-b transition-[background-color,backdrop-filter,border-color,box-shadow] duration-300 ${
         isScrolled
           ? 'border-white/[0.09] bg-[#171820]/95 shadow-[0_12px_32px_-26px_rgba(0,0,0,0.9)] backdrop-blur-xl'
           : 'border-white/[0.04] bg-[#171820]/75 backdrop-blur-md'
@@ -43,15 +43,15 @@ export function Navbar() {
           </span>
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.filter((link) => link.id !== 'home').map((link) => {
+        <nav aria-label="Primary navigation" className="hidden items-center gap-0 xl:gap-0.5 lg:flex">
+          {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
               <a
                 key={link.id}
                 href={`#${link.id}`}
                 aria-current={isActive ? 'location' : undefined}
-                className={`brand-underline relative rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] ${
+                className={`brand-underline relative rounded-lg px-2 py-2 text-[0.7rem] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] xl:px-2.5 xl:text-xs ${
                   isActive ? 'text-white' : 'text-[#C4C4D0] hover:text-white'
                 }`}
               >

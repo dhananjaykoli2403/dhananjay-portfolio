@@ -2,10 +2,10 @@ export const PROFILE = {
   name: 'Dhananjay Uttam Koli',
   shortName: 'Dhananjay Koli',
   initials: 'DK',
-  role: 'Computer Science & Business Systems Student | Aspiring Developer',
+  role: 'Computer Science & Business Systems Student · Aspiring Developer',
   headline: 'Aspiring Developer',
   tagline:
-    "I'm a second-year engineering student passionate about technology, software development, problem-solving, and building practical digital solutions.",
+    "I'm a second-year engineering student passionate about software development, technology, problem-solving, and building practical digital solutions.",
   education: {
     year: 'SY B.Tech',
     program: 'Computer Science and Business Systems (CSBS)',
@@ -22,11 +22,11 @@ export const NAV_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
-  { id: 'learning', label: 'Learning' },
   { id: 'experience', label: 'Experience' },
-  { id: 'achievements', label: 'Achievements' },
   { id: 'projects', label: 'Projects' },
+  { id: 'achievements', label: 'Achievements' },
   { id: 'contact', label: 'Contact' },
+  { id: 'learning', label: 'Learning' },
 ];
 
 export const SKILL_GROUPS = [
@@ -46,6 +46,7 @@ export const SKILL_GROUPS = [
       { name: 'React.js', status: 'Currently Exploring', icon: 'Atom' },
       { name: 'Data Structures & Algorithms', status: 'Fundamentals', icon: 'Network' },
       { name: 'Git & GitHub', status: 'Development Workflow', icon: 'GitBranch' },
+      { name: 'System Design', status: 'Currently Learning', icon: 'Boxes' },
     ],
   },
 ];
@@ -117,7 +118,7 @@ export const PROJECTS = [
 ];
 
 export const SOCIAL_LINKS = [
-  { label: 'GitHub', href: PROFILE.contact.github, icon: 'GitFork' },
-  { label: 'LinkedIn', href: PROFILE.contact.linkedin, icon: 'BriefcaseBusiness' },
+  { label: 'GitHub', href: PROFILE.contact.github, icon: 'Github' },
+  { label: 'LinkedIn', href: PROFILE.contact.linkedin, icon: 'Linkedin' },
   { label: 'Email', href: `mailto:${PROFILE.contact.email}`, icon: 'Mail' },
 ];

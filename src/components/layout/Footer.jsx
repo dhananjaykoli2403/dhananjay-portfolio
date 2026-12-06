@@ -1,7 +1,6 @@
-import { BriefcaseBusiness, GitFork, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { PROFILE, SOCIAL_LINKS } from '../../data/portfolio';
-
-const SOCIAL_ICONS = { BriefcaseBusiness, GitFork, Mail };
+import { BrandIcon } from '../ui/BrandIcon';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -21,7 +20,7 @@ export function Footer() {
 
         <div className="flex items-center gap-2">
           {SOCIAL_LINKS.map((link) => {
-            const Icon = SOCIAL_ICONS[link.icon];
+            const Icon = link.icon === 'Mail' ? Mail : null;
             const external = link.href.startsWith('https://');
             return (
               <a
@@ -32,7 +31,7 @@ export function Footer() {
                 aria-label={link.label}
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-[#C4C4D0] transition-colors hover:border-[#60A5FA]/40 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
+                {Icon ? <Icon className="h-4 w-4" aria-hidden="true" /> : <BrandIcon name={link.icon} className="h-4 w-4" />}
               </a>
             );
           })}
