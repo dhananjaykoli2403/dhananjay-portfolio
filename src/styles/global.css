@@ -163,10 +163,44 @@
   .site-shell {
     position: relative;
     isolation: isolate;
+    background: transparent;
+  }
+
+  .site-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .scroll-atmosphere {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: #050816;
+    background-image: linear-gradient(155deg, var(--atmosphere-base, #050816), #050816 92%);
+    transform: translateZ(0);
+  }
+
+  .scroll-atmosphere::before,
+  .scroll-atmosphere::after {
+    position: absolute;
+    inset: -18%;
+    content: '';
+    pointer-events: none;
+  }
+
+  .scroll-atmosphere::before {
     background:
-      radial-gradient(ellipse at 78% 2%, rgba(37, 99, 235, 0.08), transparent 24rem),
-      radial-gradient(ellipse at 4% 35%, rgba(139, 92, 246, 0.045), transparent 28rem),
-      #050816;
+      radial-gradient(ellipse at 72% 22%, var(--atmosphere-glow, #2563eb), transparent 42%),
+      radial-gradient(ellipse at 22% 74%, var(--atmosphere-accent, #00e5ff), transparent 38%);
+    opacity: 0.17;
+    transform: translate3d(0, var(--atmosphere-drift, 0%), 0);
+  }
+
+  .scroll-atmosphere::after {
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 44%, transparent 12%, rgba(3, 5, 15, 0.48) 100%);
   }
 
   .nav-panel {
@@ -207,9 +241,11 @@
 
   .hero-name-accent {
     background: linear-gradient(110deg, #dbe7ff 0%, #a9c5ff 42%, #00e5ff 100%);
+    background-size: 200% 200%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    animation: heading-shimmer 8s ease-in-out infinite alternate;
   }
 
   .hero-social-row {
@@ -268,6 +304,25 @@
 
   .hero-scene-canvas {
     z-index: 1;
+  }
+
+  .hero-scene-fallback {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(37, 99, 235, 0.25), transparent 45%),
+      radial-gradient(ellipse at 74% 28%, rgba(0, 229, 255, 0.13), transparent 34%);
+  }
+
+  .hero-scene-fallback::before {
+    position: absolute;
+    inset: 24%;
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    border-radius: 45% 55% 52% 48%;
+    box-shadow: 0 0 70px rgba(37, 99, 235, 0.18), inset 0 0 50px rgba(139, 92, 246, 0.13);
+    content: '';
+    transform: rotate(-28deg);
   }
 
   .hero-visual-top,
@@ -337,7 +392,49 @@
   .section-surface {
     position: relative;
     border-top: 1px solid rgba(152, 175, 222, 0.055);
-    background: linear-gradient(180deg, rgba(9, 13, 28, 0.48), rgba(5, 8, 22, 0.08));
+    background: linear-gradient(180deg, rgba(5, 8, 22, 0.1), rgba(5, 8, 22, 0.015));
+  }
+
+  .section-theme-about {
+    background:
+      radial-gradient(ellipse at 82% 18%, rgba(139, 92, 246, 0.13), transparent 43%),
+      radial-gradient(ellipse at 8% 85%, rgba(236, 72, 153, 0.055), transparent 40%);
+  }
+
+  .section-theme-skills {
+    background:
+      radial-gradient(ellipse at 12% 18%, rgba(14, 165, 233, 0.12), transparent 42%),
+      radial-gradient(ellipse at 92% 82%, rgba(20, 184, 166, 0.08), transparent 40%);
+  }
+
+  .section-theme-learning {
+    background:
+      radial-gradient(ellipse at 84% 28%, rgba(8, 145, 178, 0.12), transparent 42%),
+      radial-gradient(ellipse at 12% 90%, rgba(52, 211, 153, 0.055), transparent 38%);
+  }
+
+  .section-theme-experience {
+    background:
+      radial-gradient(ellipse at 14% 26%, rgba(59, 130, 246, 0.11), transparent 42%),
+      radial-gradient(ellipse at 88% 88%, rgba(129, 140, 248, 0.065), transparent 38%);
+  }
+
+  .section-theme-achievements {
+    background:
+      radial-gradient(ellipse at 84% 20%, rgba(16, 185, 129, 0.14), transparent 42%),
+      radial-gradient(ellipse at 10% 88%, rgba(52, 211, 153, 0.06), transparent 38%);
+  }
+
+  .section-theme-projects {
+    background:
+      radial-gradient(ellipse at 12% 28%, rgba(249, 115, 22, 0.12), transparent 42%),
+      radial-gradient(ellipse at 90% 78%, rgba(251, 113, 133, 0.075), transparent 42%);
+  }
+
+  .section-theme-contact {
+    background:
+      radial-gradient(ellipse at 84% 18%, rgba(109, 40, 217, 0.15), transparent 42%),
+      radial-gradient(ellipse at 10% 88%, rgba(217, 70, 239, 0.075), transparent 38%);
   }
 
   .section-eyebrow {
@@ -354,6 +451,71 @@
     content: '';
   }
 
+  .section-heading h2 {
+    background-image: linear-gradient(108deg, #f8faff 0%, #d4def7 36%, #ffffff 60%, #b4c9ff 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: heading-shimmer 12s ease-in-out infinite alternate;
+  }
+
+  .section-theme-about .section-eyebrow::before {
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  }
+
+  .section-theme-about .section-heading h2 {
+    background-image: linear-gradient(108deg, #fff 0%, #e9d5ff 48%, #f9a8d4 100%);
+  }
+
+  .section-theme-skills .section-eyebrow::before {
+    background: linear-gradient(90deg, #2563eb, #00e5ff, #14b8a6);
+  }
+
+  .section-theme-skills .section-heading h2 {
+    background-image: linear-gradient(108deg, #fff 0%, #bae6fd 50%, #99f6e4 100%);
+  }
+
+  .section-theme-learning .section-eyebrow::before {
+    background: linear-gradient(90deg, #0891b2, #34d399);
+  }
+
+  .section-theme-learning .section-heading h2 {
+    background-image: linear-gradient(108deg, #fff 0%, #a5f3fc 52%, #a7f3d0 100%);
+  }
+
+  .section-theme-experience .section-eyebrow::before {
+    background: linear-gradient(90deg, #3b82f6, #818cf8);
+  }
+
+  .section-theme-experience .section-heading h2 {
+    background-image: linear-gradient(108deg, #fff 0%, #bfdbfe 52%, #c7d2fe 100%);
+  }
+
+  .section-theme-achievements .section-eyebrow::before {
+    background: linear-gradient(90deg, #059669, #34d399);
+  }
+
+  .section-theme-achievements .section-heading h2 {
+    background-image: linear-gradient(108deg, #fff 0%, #bbf7d0 52%, #6ee7b7 100%);
+  }
+
+  .section-theme-projects .section-eyebrow::before {
+    background: linear-gradient(90deg, #f97316, #fb7185);
+  }
+
+  .section-theme-projects .section-heading h2 {
+    background-image: linear-gradient(108deg, #fff 0%, #fed7aa 52%, #fda4af 100%);
+  }
+
+  .section-theme-contact .section-eyebrow::before {
+    background: linear-gradient(90deg, #6d28d9, #d946ef);
+  }
+
+  .section-theme-contact .section-heading h2 {
+    background-image: linear-gradient(108deg, #fff 0%, #ddd6fe 52%, #f0abfc 100%);
+  }
+
   .about-story,
   .skill-card,
   .project-card,
@@ -362,8 +524,37 @@
   }
 
   .about-mark {
-    border: 1px solid rgba(107, 139, 236, 0.24);
-    background: linear-gradient(145deg, rgba(37, 99, 235, 0.19), rgba(139, 92, 246, 0.16));
+    border: 1px solid rgba(196, 125, 255, 0.24);
+    background: linear-gradient(145deg, rgba(139, 92, 246, 0.22), rgba(236, 72, 153, 0.15));
+  }
+
+  .section-theme-about .about-story,
+  .section-theme-about .portfolio-card {
+    background: linear-gradient(145deg, rgba(37, 22, 62, 0.9), rgba(14, 11, 28, 0.96));
+  }
+
+  .section-theme-skills .portfolio-card {
+    background: linear-gradient(145deg, rgba(10, 31, 50, 0.92), rgba(6, 17, 31, 0.96));
+  }
+
+  .section-theme-learning .portfolio-card {
+    background: linear-gradient(145deg, rgba(9, 35, 40, 0.92), rgba(6, 18, 27, 0.96));
+  }
+
+  .section-theme-experience .portfolio-card {
+    background: linear-gradient(145deg, rgba(16, 28, 58, 0.92), rgba(8, 14, 32, 0.96));
+  }
+
+  .section-theme-achievements .portfolio-card {
+    background: linear-gradient(145deg, rgba(9, 39, 30, 0.93), rgba(6, 20, 17, 0.97));
+  }
+
+  .section-theme-projects .portfolio-card {
+    background: linear-gradient(145deg, rgba(39, 20, 29, 0.93), rgba(19, 12, 22, 0.97));
+  }
+
+  .section-theme-contact .portfolio-card {
+    background: linear-gradient(145deg, rgba(29, 17, 54, 0.93), rgba(11, 10, 31, 0.97));
   }
 
   .experience-list::before {
@@ -377,27 +568,27 @@
   }
 
   .achievement-frame {
-    background: linear-gradient(115deg, #2563eb, #8b5cf6 54%, #00e5ff);
+    background: linear-gradient(115deg, #047857, #10b981 54%, #34d399);
     background-size: 170% 170%;
     background-position: 0% 50%;
-    box-shadow: 0 22px 70px -52px rgba(66, 104, 231, 0.72);
+    box-shadow: 0 22px 70px -52px rgba(16, 185, 129, 0.58);
     transition: box-shadow 260ms ease, transform 260ms ease, background-position 500ms ease;
   }
 
   .achievement-card {
     background:
-      radial-gradient(ellipse at 5% 40%, rgba(37, 99, 235, 0.13), transparent 40%),
+      radial-gradient(ellipse at 5% 40%, rgba(16, 185, 129, 0.14), transparent 40%),
       #090e1e;
   }
 
   .achievement-trophy {
-    border: 1px solid rgba(0, 229, 255, 0.18);
-    background: linear-gradient(145deg, rgba(37, 99, 235, 0.23), rgba(139, 92, 246, 0.19));
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    background: linear-gradient(145deg, rgba(5, 150, 105, 0.28), rgba(16, 185, 129, 0.13));
   }
 
   .runner-up-badge {
-    border: 1px solid rgba(118, 161, 255, 0.25);
-    background: linear-gradient(110deg, rgba(37, 99, 235, 0.2), rgba(139, 92, 246, 0.14));
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    background: linear-gradient(110deg, rgba(5, 150, 105, 0.2), rgba(16, 185, 129, 0.12));
   }
 
   .project-card {
@@ -413,7 +604,7 @@
     border-radius: inherit;
     border: 1px solid transparent;
     padding: 1px;
-    background: linear-gradient(118deg, #2563eb, #8b5cf6 52%, #00e5ff, #2563eb) border-box;
+    background: linear-gradient(118deg, #f97316, #fb7185 52%, #f9a8d4, #f97316) border-box;
     background-size: 220% 220%;
     content: '';
     opacity: 0;
@@ -440,15 +631,15 @@
   }
 
   .project-art-1 {
-    background-image: radial-gradient(ellipse at 18% 13%, rgba(0, 229, 255, 0.24), transparent 55%), linear-gradient(135deg, #102744, #10172d 70%);
+    background-image: radial-gradient(ellipse at 18% 13%, rgba(249, 115, 22, 0.34), transparent 55%), linear-gradient(135deg, #3b1b1a, #21121b 70%);
   }
 
   .project-art-2 {
-    background-image: radial-gradient(ellipse at 80% 12%, rgba(139, 92, 246, 0.32), transparent 52%), linear-gradient(140deg, #22183b, #10172d 73%);
+    background-image: radial-gradient(ellipse at 80% 12%, rgba(251, 113, 133, 0.38), transparent 52%), linear-gradient(140deg, #361624, #21121b 73%);
   }
 
   .project-art-3 {
-    background-image: radial-gradient(ellipse at 20% 90%, rgba(37, 99, 235, 0.3), transparent 52%), linear-gradient(145deg, #13264a, #0d1328 75%);
+    background-image: radial-gradient(ellipse at 20% 90%, rgba(249, 115, 22, 0.22), transparent 52%), radial-gradient(ellipse at 76% 17%, rgba(236, 72, 153, 0.2), transparent 48%), linear-gradient(145deg, #35151c, #1c101b 75%);
   }
 
   .project-art-number {
@@ -456,7 +647,7 @@
   }
 
   .project-art-rule {
-    background: linear-gradient(90deg, #00e5ff, transparent);
+    background: linear-gradient(90deg, #fb7185, transparent);
   }
 
   .project-art-title {
@@ -469,7 +660,7 @@
   }
 
   .project-art-disc-inner {
-    border-color: rgba(0, 229, 255, 0.14);
+    border-color: rgba(251, 113, 133, 0.18);
   }
 
   .github-project-link {
@@ -510,7 +701,7 @@
 
   .achievement-frame:hover {
     background-position: 100% 50%;
-    box-shadow: 0 30px 78px -48px rgba(0, 190, 255, 0.6);
+    box-shadow: 0 30px 78px -48px rgba(16, 185, 129, 0.62);
     transform: translateY(-2px);
   }
 
@@ -540,6 +731,15 @@
   }
   50% {
     transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes heading-shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
   }
 }
 

@@ -1,5 +1,6 @@
 import { useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
+import { useScroll, useSpring } from 'framer-motion';
 
 function FloatGroup({ children, position, reduceMotion, speed = 1, amplitude = 0.13, rotation = 0.18 }) {
   const group = useRef(null);
@@ -39,24 +40,31 @@ function AmbientParticles() {
   );
 }
 
-function OrbitalCore({ reduceMotion }) {
+function OrbitalCore({ reduceMotion, scrollProgress }) {
   const core = useRef(null);
   const rings = useRef(null);
 
-  useFrame(({ pointer, clock }, delta) => {
+  useFrame(({ pointer, clock, camera }, delta) => {
     if (reduceMotion) return;
 
+    const scroll = scrollProgress.get();
     const easing = Math.min(1, delta * 2.1);
     if (core.current) {
-      core.current.position.y = Math.sin(clock.elapsedTime * 0.7) * 0.06;
-      core.current.rotation.x += ((pointer.y * 0.14) - core.current.rotation.x) * easing;
-      core.current.rotation.y += ((pointer.x * 0.17) - core.current.rotation.y) * easing;
+      core.current.position.y = Math.sin(clock.elapsedTime * 0.7) * 0.06 - scroll * 0.07;
+      core.current.rotation.x += ((pointer.y * 0.14 + scroll * 0.22) - core.current.rotation.x) * easing;
+      core.current.rotation.y += ((pointer.x * 0.17 + scroll * 2.4) - core.current.rotation.y) * easing;
       core.current.rotation.z += delta * 0.075;
     }
     if (rings.current) {
+      rings.current.rotation.y += (scroll * 0.45 - rings.current.rotation.y) * easing;
       rings.current.rotation.z += delta * 0.11;
       rings.current.rotation.x += delta * 0.035;
     }
+
+    camera.position.x += (pointer.x * 0.12 - camera.position.x) * easing;
+    camera.position.y += ((pointer.y * 0.1 + scroll * 0.09) - camera.position.y) * easing;
+    camera.position.z += (5.25 - scroll * 0.28 - camera.position.z) * easing;
+    camera.lookAt(0, 0, 0);
   });
 
   return (
@@ -122,18 +130,26 @@ function OrbitalCore({ reduceMotion }) {
 }
 
 export function HeroScene({ reduceMotion }) {
+  const sceneTarget = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: sceneTarget,
+    offset: ['start start', 'end start'],
+  });
+  const scrollProgress = useSpring(scrollYProgress, { stiffness: 75, damping: 26, mass: 0.3 });
+
   return (
-    <div className="hero-scene-canvas" aria-hidden="true">
+    <div ref={sceneTarget} className="hero-scene-canvas" aria-hidden="true">
       <Canvas
         camera={{ position: [0, 0, 5.25], fov: 42 }}
         dpr={[1, 1.35]}
         frameloop={reduceMotion ? 'demand' : 'always'}
         gl={{ alpha: true, antialias: false, powerPreference: 'low-power' }}
+        fallback={<div className="hero-scene-fallback" />}
       >
         <ambientLight intensity={1.05} />
         <pointLight position={[2.6, 2.4, 3]} intensity={20} color="#397aff" />
         <pointLight position={[-2.6, -1.6, 2]} intensity={9} color="#8b5cf6" />
-        <OrbitalCore reduceMotion={reduceMotion} />
+        <OrbitalCore reduceMotion={reduceMotion} scrollProgress={scrollProgress} />
       </Canvas>
     </div>
   );

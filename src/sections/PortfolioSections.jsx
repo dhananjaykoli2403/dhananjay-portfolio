@@ -77,7 +77,7 @@ function SectionHeading({ eyebrow, title, description }) {
 
 export function AboutSection() {
   return (
-    <SectionWrapper id="about" className="section-surface">
+    <SectionWrapper id="about" className="section-surface section-theme-about">
       <SectionHeading
         eyebrow="A little about me"
         title="Curious by nature. Building with purpose."
@@ -87,7 +87,7 @@ export function AboutSection() {
       <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
         <ScrollReveal>
           <GlassCard className="about-story h-full p-6 sm:p-8" tilt={false}>
-            <span className="about-mark mb-6 flex h-12 w-12 items-center justify-center rounded-2xl text-[#a9c8ff]">
+            <span className="about-mark mb-6 flex h-12 w-12 items-center justify-center rounded-2xl text-[#e9b8ff]">
               <Lightbulb className="h-5 w-5" aria-hidden="true" />
             </span>
             <p className="max-w-2xl text-lg leading-8 text-[#e0e0e8] sm:text-xl sm:leading-9">
@@ -139,7 +139,7 @@ export function AboutSection() {
 
 export function SkillsSection() {
   return (
-    <SectionWrapper id="skills">
+    <SectionWrapper id="skills" className="section-theme-skills">
       <SectionHeading
         eyebrow="My toolkit"
         title="Building a strong foundation."
@@ -176,7 +176,7 @@ export function SkillsSection() {
 
 export function LearningSection() {
   return (
-    <SectionWrapper id="learning" className="section-surface">
+    <SectionWrapper id="learning" className="section-surface section-theme-learning">
       <SectionHeading
         eyebrow="On my learning path"
         title="Always moving forward."
@@ -189,7 +189,7 @@ export function LearningSection() {
           return (
             <ScrollReveal key={topic.title} delay={index * 0.055}>
               <GlassCard className="h-full p-5 sm:p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#8B5CF6]/15 text-[#c6b7ff]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#14B8A6]/15 text-[#77ead8]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="font-display mt-5 text-lg font-semibold text-white">{topic.title}</h3>
@@ -205,7 +205,7 @@ export function LearningSection() {
 
 export function ExperienceSection() {
   return (
-    <SectionWrapper id="experience">
+    <SectionWrapper id="experience" className="section-theme-experience">
       <SectionHeading
         eyebrow="Leadership & experience"
         title="Learning through community."
@@ -244,7 +244,7 @@ export function ExperienceSection() {
 
 export function AchievementsSection() {
   return (
-    <SectionWrapper id="achievements" className="section-surface">
+    <SectionWrapper id="achievements" className="section-surface section-theme-achievements">
       <SectionHeading
         eyebrow="Recognition & leadership"
         title="Milestones from building together."
@@ -258,7 +258,7 @@ export function AchievementsSection() {
             <ScrollReveal key={achievement.title} delay={index * 0.07}>
               <div className="achievement-frame h-full rounded-2xl p-px">
                 <GlassCard className="achievement-card flex h-full flex-col rounded-[calc(1rem-1px)] p-5 sm:p-6" tilt={false}>
-                  <span className="achievement-trophy flex h-12 w-12 items-center justify-center rounded-2xl text-[#c6b7ff]">
+                  <span className="achievement-trophy flex h-12 w-12 items-center justify-center rounded-2xl text-[#86efac]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="runner-up-badge mt-5 inline-flex w-fit rounded-full px-3 py-1 text-[0.66rem] font-bold tracking-[0.1em] text-[#d5e5ff] uppercase">
@@ -278,7 +278,7 @@ export function AchievementsSection() {
 
 export function ProjectsSection() {
   return (
-    <SectionWrapper id="projects">
+    <SectionWrapper id="projects" className="section-theme-projects">
       <SectionHeading
         eyebrow="Selected projects"
         title="Ideas, made practical."
@@ -300,7 +300,7 @@ export function ProjectsSection() {
               </div>
               <div className="px-4 pt-5 pb-4 sm:px-5 sm:pt-6 sm:pb-5">
                 <div className="flex items-center justify-between gap-4">
-                  <p className="text-[0.68rem] font-semibold tracking-[0.16em] text-[#8dafff] uppercase">Project 0{index + 1}</p>
+                  <p className="text-[0.68rem] font-semibold tracking-[0.16em] text-[#fda4af] uppercase">Project 0{index + 1}</p>
                   <span className="h-px flex-1 bg-gradient-to-r from-white/[0.13] to-transparent" aria-hidden="true" />
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-[#6b7180]" aria-hidden="true" />
                 </div>
@@ -360,7 +360,7 @@ export function ContactSection() {
   ];
 
   return (
-    <SectionWrapper id="contact" className="section-surface contact-section">
+    <SectionWrapper id="contact" className="section-surface section-theme-contact contact-section">
       <SectionHeading
         eyebrow="Get in touch"
         title="Let's make something useful."
