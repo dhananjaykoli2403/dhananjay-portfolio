@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { useDocumentScrollProgress } from '../../hooks/useDocumentScrollProgress';
 
 const SECTION_THEMES = {
   home: { base: '#050816', glow: '#2563eb', accent: '#00e5ff' },
@@ -7,8 +8,9 @@ const SECTION_THEMES = {
   skills: { base: '#061523', glow: '#0ea5e9', accent: '#14b8a6' },
   learning: { base: '#07171b', glow: '#0891b2', accent: '#34d399' },
   experience: { base: '#0a1022', glow: '#3b82f6', accent: '#818cf8' },
-  achievements: { base: '#06150f', glow: '#10b981', accent: '#34d399' },
   projects: { base: '#190b0d', glow: '#f97316', accent: '#fb7185' },
+  achievements: { base: '#06150f', glow: '#10b981', accent: '#34d399' },
+  education: { base: '#09101e', glow: '#4f46e5', accent: '#38bdf8' },
   contact: { base: '#0a071b', glow: '#6d28d9', accent: '#d946ef' },
 };
 
@@ -27,7 +29,7 @@ function initialTrack() {
 }
 
 export function ScrollAtmosphere() {
-  const { scrollYProgress } = useScroll();
+  const scrollYProgress = useDocumentScrollProgress();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 80, damping: 28, mass: 0.32 });
   const reduceMotion = useReducedMotion();
   const backgroundProgress = reduceMotion ? scrollYProgress : smoothProgress;

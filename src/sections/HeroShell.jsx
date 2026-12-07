@@ -1,11 +1,8 @@
-import { Suspense, lazy } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { GradientButton } from '../components/ui/GradientButton';
 import { BrandIcon } from '../components/ui/BrandIcon';
-
-const HeroScene = lazy(() => import('./HeroScene').then((module) => ({ default: module.HeroScene })));
 
 const socialLinks = [
   { label: 'GitHub', href: PROFILE.contact.github, icon: 'Github' },
@@ -18,12 +15,12 @@ export function HeroShell() {
 
   return (
     <section id="home" className="hero-section scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-16">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)] lg:gap-10 xl:gap-16">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(200px,0.62fr)_minmax(0,1fr)] lg:gap-8 xl:gap-12">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: motionDuration, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 min-w-0"
+          className="relative z-10 min-w-0 lg:col-start-1"
         >
           <p className="hero-eyebrow inline-flex items-center gap-2.5 text-[0.65rem] font-semibold tracking-[0.15em] text-[#bdd0ff] uppercase sm:text-xs">
             <span className="hero-eyebrow-line" aria-hidden="true" />
@@ -96,33 +93,37 @@ export function HeroShell() {
           </div>
         </motion.div>
 
+        <div className="hero-pillar-spacer hidden lg:block" aria-hidden="true" />
+
         <motion.aside
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 14 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.82, delay: reduceMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
-          aria-label="Interactive 3D abstract software visualization"
-          className="mx-auto w-full max-w-[450px] lg:max-w-none"
+          initial={reduceMotion ? false : { opacity: 0, x: 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.72, delay: reduceMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
+          aria-label="Current areas of learning"
+          className="hero-focus-rail relative z-10 mx-auto flex w-full max-w-sm flex-col gap-4 lg:col-start-3 lg:mx-0 lg:max-w-none"
         >
-          <div className="hero-visual">
-            <Suspense fallback={null}>
-              <HeroScene reduceMotion={Boolean(reduceMotion)} />
-            </Suspense>
-            <div className="hero-visual-top">
-              <span className="text-[0.62rem] font-semibold tracking-[0.2em] text-[#a8bbdf]">INTERACTIVE SOFTWARE</span>
-              <span className="hero-visual-index">3D / 01</span>
+          <div className="hero-focus-card rounded-2xl p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[0.62rem] font-bold tracking-[0.2em] text-[#91a6d1] uppercase">Current focus</p>
+              <span className="hero-focus-light" aria-hidden="true" />
             </div>
-            <span className="hero-floating-label hero-floating-label-one">FULL STACK · BUILDING</span>
-            <span className="hero-floating-label hero-floating-label-two">SYSTEM DESIGN · LEARNING</span>
-            <div className="hero-visual-bottom">
-              <div className="min-w-0">
-                <p className="text-[0.6rem] font-semibold tracking-[0.18em] text-[#8490aa] uppercase">Current focus</p>
-                <p className="mt-1 truncate font-display text-sm font-semibold text-white sm:text-base">{PROFILE.name}</p>
-              </div>
-              <span className="shrink-0 rounded-full border border-[#00E5FF]/20 bg-[#00E5FF]/[0.06] px-2.5 py-1 text-[0.62rem] font-semibold tracking-wide text-[#a8f5ff]">CSBS · SY B.Tech</span>
-            </div>
+            <h2 className="font-display mt-5 text-2xl font-semibold leading-tight text-white sm:text-3xl">System Design</h2>
+            <p className="mt-3 text-sm leading-6 text-[#b4bfd5]">
+              Exploring software architecture, scalability, system components, and how large applications work.
+            </p>
+          </div>
+
+          <div className="hero-focus-footer rounded-2xl px-5 py-4">
+            <p className="text-[0.62rem] font-semibold tracking-[0.18em] text-[#8490aa] uppercase">On the learning path</p>
+            <p className="mt-2 font-display text-base font-semibold text-[#e4eaff]">Full Stack Development</p>
+            <p className="mt-1 text-xs text-[#929fba]">{PROFILE.education.year} · {PROFILE.education.program}</p>
           </div>
         </motion.aside>
       </div>
+      <a href="#about" className="hero-scroll-hint" aria-label="Scroll to learn more">
+        <span>Scroll to explore</span>
+        <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+      </a>
     </section>
   );
 }

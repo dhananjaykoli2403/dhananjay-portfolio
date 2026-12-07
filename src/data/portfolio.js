@@ -24,8 +24,9 @@ export const NAV_LINKS = [
   { id: 'skills', label: 'Skills' },
   { id: 'learning', label: 'Learning' },
   { id: 'experience', label: 'Experience' },
-  { id: 'achievements', label: 'Achievements' },
   { id: 'projects', label: 'Projects' },
+  { id: 'achievements', label: 'Achievements' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -54,6 +55,12 @@ export const SKILL_GROUPS = [
 
 export const LEARNING_TOPICS = [
   {
+    title: 'C++',
+    description:
+      'Exploring C++ as part of my programming and problem-solving journey.',
+    icon: 'Code2',
+  },
+  {
     title: 'System Design',
     description:
       'Understanding software architecture, scalability, system components, and how large applications work.',
@@ -72,6 +79,18 @@ export const LEARNING_TOPICS = [
     icon: 'Layers3',
   },
   {
+    title: 'SQL',
+    description:
+      'Learning relational queries and database fundamentals.',
+    icon: 'Blocks',
+  },
+  {
+    title: 'Git & GitHub',
+    description:
+      'Using version control and repositories in my development workflow.',
+    icon: 'GitBranch',
+  },
+  {
     title: 'Software Development',
     description:
       'Improving coding practices and building practical projects.',
@@ -81,18 +100,18 @@ export const LEARNING_TOPICS = [
 
 export const EXPERIENCES = [
   {
-    organization: 'E-Cell KITCOEK (Entrepreneurship Cell)',
-    position: 'NEC Associate',
-    description:
-      'Actively involved in E-Cell activities, entrepreneurship initiatives, and student engagement. Exploring innovation, startup culture, teamwork, and entrepreneurial thinking.',
-    icon: 'Lightbulb',
-  },
-  {
     organization: 'ByteARQ',
     position: 'Technical Head',
     description:
       'Working as Technical Head at ByteARQ, contributing to technical activities, student initiatives, coding events, and technology-focused club activities.',
     icon: 'Cpu',
+  },
+  {
+    organization: 'E-Cell KITCOEK (Entrepreneurship Cell)',
+    position: 'NEC Associate',
+    description:
+      'Actively involved in E-Cell activities, entrepreneurship initiatives, and student engagement. Exploring innovation, startup culture, teamwork, and entrepreneurial thinking.',
+    icon: 'Lightbulb',
   },
 ];
 

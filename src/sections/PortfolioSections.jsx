@@ -351,6 +351,31 @@ export function ProjectsSection() {
   );
 }
 
+export function EducationSection() {
+  return (
+    <SectionWrapper id="education" className="section-surface section-theme-education">
+      <SectionHeading
+        eyebrow="Education"
+        title="Building a foundation for what comes next."
+        description="My academic path in computer science and business systems."
+      />
+
+      <ScrollReveal>
+        <GlassCard className="education-card flex max-w-3xl flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-8">
+          <span className="education-mark flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-[#a5c8ff]">
+            <GraduationCap className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#9db8ec] uppercase">Current academic program</p>
+            <h3 className="font-display mt-2 text-xl font-semibold leading-snug text-white sm:text-2xl">{PROFILE.education.year}</h3>
+            <p className="mt-2 text-sm leading-6 text-[#C4C4D0]">{PROFILE.education.program}</p>
+          </div>
+        </GlassCard>
+      </ScrollReveal>
+    </SectionWrapper>
+  );
+}
+
 export function ContactSection() {
   const contactMethods = [
     { label: 'Email', detail: PROFILE.contact.email, href: `mailto:${PROFILE.contact.email}`, icon: Mail },

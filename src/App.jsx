@@ -4,6 +4,7 @@ import {
   AboutSection,
   AchievementsSection,
   ContactSection,
+  EducationSection,
   ExperienceSection,
   LearningSection,
   ProjectsSection,
@@ -18,8 +19,9 @@ function App() {
       <SkillsSection />
       <LearningSection />
       <ExperienceSection />
-      <AchievementsSection />
       <ProjectsSection />
+      <AchievementsSection />
+      <EducationSection />
       <ContactSection />
     </MainLayout>
   );

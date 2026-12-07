@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS, PROFILE } from '../../data/portfolio';
 import { useActiveSection } from '../../hooks/useActiveSection';
@@ -11,6 +11,7 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const activeSection = useActiveSection(SECTION_IDS, 'home');
   const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     const updateScrolled = () => setIsScrolled(window.scrollY > 16);
@@ -75,11 +76,17 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMobileOpen((open) => !open)}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0c1224] text-white transition-colors hover:border-[#00E5FF]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#0c1224] text-white transition-colors hover:border-[#00E5FF]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
+
+      <motion.div
+        className="scroll-progress-indicator"
+        style={{ scaleX: scrollYProgress }}
+        aria-hidden="true"
+      />
 
       <AnimatePresence initial={false}>
         {mobileOpen && (
