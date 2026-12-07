@@ -2,8 +2,8 @@ export const PROFILE = {
   name: 'Dhananjay Uttam Koli',
   shortName: 'Dhananjay Koli',
   initials: 'DK',
-  role: 'Computer Science & Business Systems Student · Aspiring Developer',
-  headline: 'Aspiring Developer',
+  role: 'Computer Science & Business Systems Student · Aspiring Full Stack Developer',
+  headline: 'Aspiring Full Stack Developer',
   tagline:
     "I'm a second-year engineering student passionate about software development, technology, problem-solving, and building practical digital solutions.",
   education: {
@@ -22,11 +22,11 @@ export const NAV_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'achievements', label: 'Achievements' },
-  { id: 'contact', label: 'Contact' },
   { id: 'learning', label: 'Learning' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'achievements', label: 'Achievements' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export const SKILL_GROUPS = [
@@ -47,6 +47,7 @@ export const SKILL_GROUPS = [
       { name: 'Data Structures & Algorithms', status: 'Fundamentals', icon: 'Network' },
       { name: 'Git & GitHub', status: 'Development Workflow', icon: 'GitBranch' },
       { name: 'System Design', status: 'Currently Learning', icon: 'Boxes' },
+      { name: 'VS Code', status: 'Development Environment', icon: 'Code2' },
     ],
   },
 ];
@@ -95,12 +96,31 @@ export const EXPERIENCES = [
   },
 ];
 
-export const ACHIEVEMENT = {
-  event: 'Hello World Hackathon',
-  result: 'RUNNER-UP',
-  description:
-    'Secured Runner-up position at the Hello World Hackathon, gaining practical experience in teamwork, problem-solving, innovation, and building solutions under time constraints.',
-};
+export const ACHIEVEMENTS = [
+  {
+    title: 'Hello World Hackathon',
+    result: 'Runner-up',
+    description:
+      'Secured Runner-up position at the Hello World Hackathon, gaining practical experience in teamwork, problem-solving, innovation, and building solutions under time constraints.',
+    icon: 'Trophy',
+  },
+  {
+    title: 'ByteARQ',
+    result: 'Technical Head',
+    description:
+      'Contributing to technical activities, student initiatives, coding events, and technology-focused club activities.',
+    icon: 'Cpu',
+  },
+  {
+    title: 'E-Cell KITCOEK',
+    result: 'Associate NEC',
+    description:
+      'Participating in entrepreneurship initiatives, student engagement, innovation activities, and teamwork.',
+    icon: 'Lightbulb',
+  },
+];
+
+export const ACHIEVEMENT = ACHIEVEMENTS[0];
 
 export const PROJECTS = [
   {
@@ -130,10 +150,14 @@ export const PROJECTS = [
   {
     name: 'MahaSafar',
     description: 'Smart tourism and travel guide project.',
+    technologies: [],
+    github: 'https://github.com/search?q=user%3Adhananjaykoli2403+MahaSafar&type=repositories',
   },
   {
     name: 'RoomRadar',
     description: 'Campus classroom and lab availability tracking project.',
+    technologies: [],
+    github: 'https://github.com/search?q=user%3Adhananjaykoli2403+RoomRadar&type=repositories',
   },
 ];
 

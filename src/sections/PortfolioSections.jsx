@@ -27,7 +27,7 @@ import { GlassCard } from '../components/ui/GlassCard';
 import { ScrollReveal } from '../components/ui/ScrollReveal';
 import { BrandIcon } from '../components/ui/BrandIcon';
 import {
-  ACHIEVEMENT,
+  ACHIEVEMENTS,
   EXPERIENCES,
   LEARNING_TOPICS,
   PROFILE,
@@ -49,6 +49,7 @@ const ICONS = {
   Layers3,
   Network,
   PanelsTopLeft,
+  Trophy,
   Workflow,
 };
 
@@ -188,7 +189,7 @@ export function LearningSection() {
           return (
             <ScrollReveal key={topic.title} delay={index * 0.055}>
               <GlassCard className="h-full p-5 sm:p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#800020]/20 text-[#D28AA2]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#8B5CF6]/15 text-[#c6b7ff]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="font-display mt-5 text-lg font-semibold text-white">{topic.title}</h3>
@@ -216,7 +217,7 @@ export function ExperienceSection() {
           const Icon = ICONS[experience.icon] || BriefcaseBusiness;
           return (
             <li key={experience.organization} className="experience-item relative pl-10 sm:pl-14">
-              <span className="experience-node absolute top-7 left-[7px] z-10 flex h-6 w-6 items-center justify-center rounded-full border border-[#67a4ff]/35 bg-[#101116]" aria-hidden="true">
+              <span className="experience-node absolute top-7 left-[7px] z-10 flex h-6 w-6 items-center justify-center rounded-full border border-[#67a4ff]/35 bg-[#050816]" aria-hidden="true">
                 <span className="h-2 w-2 rounded-full bg-[#60A5FA]" />
               </span>
               <ScrollReveal delay={index * 0.08}>
@@ -244,25 +245,33 @@ export function ExperienceSection() {
 export function AchievementsSection() {
   return (
     <SectionWrapper id="achievements" className="section-surface">
-      <SectionHeading eyebrow="Achievement" title="A proud milestone." />
+      <SectionHeading
+        eyebrow="Recognition & leadership"
+        title="Milestones from building together."
+        description="A hackathon achievement and student leadership experiences that have shaped my journey."
+      />
 
-      <ScrollReveal delay={0.06}>
-        <div className="achievement-frame rounded-[1.6rem] p-px">
-          <GlassCard className="achievement-card flex flex-col gap-5 rounded-[calc(1.6rem-1px)] p-6 sm:flex-row sm:items-center sm:p-8" tilt={false}>
-            <span className="achievement-trophy flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-[#e5b9c8]">
-              <Trophy className="h-7 w-7" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <span className="runner-up-badge inline-flex rounded-full px-3 py-1 text-[0.68rem] font-bold tracking-[0.12em] text-[#d5e5ff]">
-                {ACHIEVEMENT.result}
-              </span>
-              <h3 className="font-display mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{ACHIEVEMENT.event}</h3>
-              <p className="mt-2 max-w-3xl text-sm leading-7 text-[#C4C4D0]">{ACHIEVEMENT.description}</p>
-            </div>
-            <span className="achievement-mark ml-auto hidden text-6xl font-semibold tracking-[-0.08em] text-white/[0.06] sm:block" aria-hidden="true">02</span>
-          </GlassCard>
-        </div>
-      </ScrollReveal>
+      <div className="grid gap-4 md:grid-cols-3">
+        {ACHIEVEMENTS.map((achievement, index) => {
+          const Icon = ICONS[achievement.icon] || Trophy;
+          return (
+            <ScrollReveal key={achievement.title} delay={index * 0.07}>
+              <div className="achievement-frame h-full rounded-2xl p-px">
+                <GlassCard className="achievement-card flex h-full flex-col rounded-[calc(1rem-1px)] p-5 sm:p-6" tilt={false}>
+                  <span className="achievement-trophy flex h-12 w-12 items-center justify-center rounded-2xl text-[#c6b7ff]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="runner-up-badge mt-5 inline-flex w-fit rounded-full px-3 py-1 text-[0.66rem] font-bold tracking-[0.1em] text-[#d5e5ff] uppercase">
+                    {achievement.result}
+                  </span>
+                  <h3 className="font-display mt-3 text-xl font-semibold leading-snug text-white">{achievement.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#C4C4D0]">{achievement.description}</p>
+                </GlassCard>
+              </div>
+            </ScrollReveal>
+          );
+        })}
+      </div>
     </SectionWrapper>
   );
 }
@@ -303,6 +312,9 @@ export function ProjectsSection() {
                       <li key={technology} className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-[#C4C4D0]">{technology}</li>
                     ))}
                   </ul>
+                )}
+                {!project.technologies?.length && (
+                  <p className="mt-4 text-xs text-[#8490aa]">Technology details are not listed yet.</p>
                 )}
                 {project.features?.length > 0 && (
                   <div className="mt-5 border-t border-white/[0.08] pt-4">

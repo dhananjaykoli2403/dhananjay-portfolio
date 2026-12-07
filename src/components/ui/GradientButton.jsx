@@ -26,11 +26,11 @@ export function GradientButton({
   };
 
   const baseClasses =
-    'cta-button group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#101116]';
+    'cta-button group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]';
 
   const variantClasses =
     variant === 'primary'
-      ? 'cta-button-primary shadow-[0_8px_24px_-16px_rgba(59,130,246,0.8)]'
+      ? 'cta-button-primary shadow-[0_8px_24px_-16px_rgba(37,99,235,0.8)]'
       : 'cta-button-secondary';
 
   const classNameCombined = `${baseClasses} ${variantClasses} ${className}`;

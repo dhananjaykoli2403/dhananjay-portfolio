@@ -1,13 +1,12 @@
 @theme {
-  --color-bg-primary: #101116;
-  --color-bg-secondary: #171820;
-  --color-bg-card: #1D1E27;
-  --color-maroon-primary: #800020;
-  --color-maroon-deep: #4A001F;
-  --color-blue-primary: #3B82F6;
-  --color-blue-light: #60A5FA;
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #C4C4D0;
+  --color-bg-primary: #050816;
+  --color-bg-secondary: #090d1b;
+  --color-bg-card: #0c1224;
+  --color-blue-primary: #2563eb;
+  --color-purple-primary: #8b5cf6;
+  --color-cyan-primary: #00e5ff;
+  --color-text-primary: #f8faff;
+  --color-text-secondary: #b4bfd5;
 
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -15,16 +14,15 @@
 
 :root {
   color-scheme: dark;
-  --bg-primary: #101116;
-  --bg-secondary: #171820;
-  --bg-card: #1D1E27;
-  --maroon-primary: #800020;
-  --maroon-deep: #4A001F;
-  --blue-primary: #3B82F6;
-  --blue-light: #60A5FA;
-  --text-primary: #FFFFFF;
-  --text-secondary: #C4C4D0;
-  --text-muted: #9A9CA9;
-  --border-subtle: rgba(196, 196, 208, 0.12);
-  --gradient-brand: linear-gradient(120deg, #800020 0%, #3B82F6 100%);
+  --bg-primary: #050816;
+  --bg-secondary: #090d1b;
+  --bg-card: #0c1224;
+  --blue-primary: #2563eb;
+  --purple-primary: #8b5cf6;
+  --cyan-primary: #00e5ff;
+  --text-primary: #f8faff;
+  --text-secondary: #b4bfd5;
+  --text-muted: #8490aa;
+  --border-subtle: rgba(160, 179, 219, 0.12);
+  --gradient-brand: linear-gradient(115deg, #2563eb 0%, #8b5cf6 55%, #00e5ff 120%);
 }

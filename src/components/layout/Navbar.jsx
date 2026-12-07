@@ -25,8 +25,8 @@ export function Navbar() {
     <header
       className={`sticky inset-x-0 top-0 z-50 border-b transition-[background-color,backdrop-filter,border-color,box-shadow] duration-300 ${
         isScrolled
-          ? 'border-white/[0.09] bg-[#171820]/95 shadow-[0_12px_32px_-26px_rgba(0,0,0,0.9)] backdrop-blur-xl'
-          : 'border-white/[0.04] bg-[#171820]/75 backdrop-blur-md'
+          ? 'border-white/[0.09] bg-[#080c1b]/92 shadow-[0_12px_32px_-26px_rgba(0,0,0,0.9)] backdrop-blur-xl'
+          : 'border-white/[0.04] bg-[#050816]/70 backdrop-blur-md'
       }`}
     >
       <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between px-5 sm:px-8 lg:px-10">
@@ -75,7 +75,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMobileOpen((open) => !open)}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#1D1E27] text-white transition-colors hover:border-[#60A5FA]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] lg:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0c1224] text-white transition-colors hover:border-[#00E5FF]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>

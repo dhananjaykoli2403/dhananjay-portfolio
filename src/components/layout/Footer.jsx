@@ -6,7 +6,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#171820] px-5 py-7 sm:px-8 lg:px-10">
+    <footer className="border-t border-white/[0.08] bg-[#070b18] px-5 py-7 sm:px-8 lg:px-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <a href="#home" className="flex items-center gap-3">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-brand text-sm font-bold text-white">
@@ -14,7 +14,7 @@ export function Footer() {
           </span>
           <span>
             <span className="block text-sm font-semibold text-white">{PROFILE.name}</span>
-            <span className="mt-0.5 block text-xs text-[#9A9CA9]">Aspiring Developer</span>
+            <span className="mt-0.5 block text-xs text-[#9A9CA9]">Aspiring Full Stack Developer</span>
           </span>
         </a>
 
@@ -38,7 +38,7 @@ export function Footer() {
         </div>
 
         <p className="text-xs text-[#9A9CA9] sm:text-right">
-          © {year} {PROFILE.name}
+          &copy; {year} {PROFILE.name}
         </p>
       </div>
     </footer>
