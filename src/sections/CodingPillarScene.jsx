@@ -42,7 +42,7 @@ function createPillarTexture() {
   }
 
   const symbols = [
-    'C++', 'Java', 'JavaScript', 'Python', 'HTML', 'CSS', 'SQL', 'React', 'Node.js',
+    'C++', 'Java', 'JavaScript', 'HTML', 'CSS', 'SQL', 'React', 'Node.js',
     '{ }', '</>', 'function()', 'class', 'const', '=>', 'O(n log n)', 'Σ(n)', 'return',
     'DATABASE', 'SELECT *', 'JOIN', 'async / await', 'array.map()', 'while (true)',
   ];
@@ -208,8 +208,6 @@ function OrbitingSystem({ stageProgress, reduceMotion, pointer }) {
   const scale = Math.min(1, Math.max(0.65, viewportWidth / 5.4));
 
   useFrame(({ camera, clock }, delta) => {
-    if (reduceMotion) return;
-
     const progress = stageProgress.get();
     const activeStage = progress * (STAGE_CARDS.length - 1);
     const colorIndex = Math.min(LIGHT_COLORS.length - 2, Math.floor(activeStage));
@@ -222,6 +220,8 @@ function OrbitingSystem({ stageProgress, reduceMotion, pointer }) {
     if (rimLight.current) {
       rimLight.current.color.set(LIGHT_COLORS[colorIndex + 1]).lerp(transitionColor.set(LIGHT_COLORS[colorIndex]), colorMix);
     }
+
+    if (reduceMotion) return;
 
     if (pillar.current) {
       pillar.current.rotation.y = clock.elapsedTime * 0.1 + progress * Math.PI * 3.6;
@@ -351,7 +351,7 @@ export function CodingPillarScene() {
       <Canvas
         camera={{ position: [0, 1.55, 10.8], fov: 42 }}
         dpr={[1, 1.2]}
-        frameloop={reduceMotion ? 'demand' : 'always'}
+        frameloop="always"
         gl={{ alpha: true, antialias: false, powerPreference: 'low-power' }}
         fallback={<div className="coding-pillar-fallback" />}
       >
